@@ -8,7 +8,7 @@ ReSFlow performs flow matching for categorical data under Fisher–Rao geometry 
 
 ## Overview
 
-![Figure 1. Overview of Spherical Rectified Flow. The top row shows Euclidean reflow mapped to the sphere. The bottom row shows reflow directly on the sphere.](assets/overview.png)
+![Figure 1. Overview of Spherical Rectified Flow. The top row shows Euclidean reflow mapped to the sphere. The bottom row shows reflow directly on the sphere.](assets/figure-1-spherical-rectified-flow.png)
 
 Categorical distributions lie on the probability simplex. ReSFlow maps them to the positive orthant of the unit sphere through the square-root map, learns a tangent vector field, and performs reflow using spherical geodesics. The square-root map preserves Fisher–Rao geometry up to a constant scale factor.
 
