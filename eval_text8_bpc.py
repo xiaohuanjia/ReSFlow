@@ -78,11 +78,13 @@ def compute_bpc_ode(
         noise = model.sample_prior(*p1.size(), device=device, eps=model.eps)
         p0_hat = model.preprocess(noise)
 
-        def ode_fn(t, _):
-            _t = (-t).exp()
-            pt = model.interpolate(p1_hat, p0_hat, _t)
-            vf = model(_t, pt)
-            pred_p1 = model.postprocess(model.proj_x(model.exp(pt, vf * _t, model.eps)))
+        def ode_fn(s, _):
+            # SFM Eq. (45): t runs from noise to data, with 1 - t = exp(-s).
+            remaining = (-s).exp()
+            t = 1 - remaining
+            pt = model.interpolate(p0_hat, p1_hat, t)
+            vf = model(t, pt)
+            pred_p1 = model.postprocess(model.proj_x(model.exp(pt, vf * remaining, model.eps)))
             integrand = -(pred_p1 * p1).sum(-1).clamp(min=log_eps).log()
             return integrand
 
